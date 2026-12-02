@@ -47,6 +47,47 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
       <main class="main-content">
         <router-outlet></router-outlet>
       </main>
+      <!-- Navegação inferior para celular -->
+<!-- Navegação inferior para celular -->
+<nav class="bottom-nav">
+
+  <a routerLink="/login" class="logout-mobile">
+    <span class="nav-icon">🚪</span>
+    <span>Sair</span>
+  </a>
+
+  <a routerLink="/responsavel/inicio"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{exact: true}">
+    <span class="nav-icon">🏠</span>
+    <span>Painel</span>
+  </a>
+
+  <a routerLink="/responsavel/nova-justificativa"
+     routerLinkActive="active">
+    <span class="nav-icon">📝</span>
+    <span>Nova justificativa</span>
+  </a>
+
+  <a routerLink="/responsavel/historico"
+     routerLinkActive="active">
+    <span class="nav-icon">📋</span>
+    <span>Meu histórico</span>
+  </a>
+
+  <a routerLink="/responsavel/notificacoes"
+     routerLinkActive="active">
+    <span class="nav-icon">💬</span>
+    <span>Notificações</span>
+  </a>
+
+  <a routerLink="/responsavel/perfil"
+     routerLinkActive="active">
+    <span class="nav-icon">♙</span>
+    <span>Meu perfil</span>
+  </a>
+
+</nav>
     </div>
   `,
   styles: [`
@@ -151,6 +192,98 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
       background-color: #f8f9fa;
       min-height: 100vh;
     }
+
+
+/* =====================================
+   NAVEGAÇÃO INFERIOR - CELULARES
+===================================== */
+
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+
+.bottom-nav .logout-mobile {
+  color: #dc2626;
+}
+
+.bottom-nav .logout-mobile:hover {
+  color: #b91c1c;
+}
+
+  /* Esconde somente a sidebar no celular */
+  .sidebar {
+    display: none;
+  }
+
+  /* Remove o espaço reservado à sidebar */
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 85px;
+    box-sizing: border-box;
+  }
+
+  /* Barra fixa inferior */
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.06);
+    justify-content: space-around;
+    align-items: center;
+    padding: 5px 2px;
+    z-index: 1000;
+    box-sizing: border-box;
+  }
+
+  .bottom-nav a {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #555;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .bottom-nav .nav-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .bottom-nav a.active {
+    color: #6930C3;
+    font-weight: 700;
+  }
+}
+
+/* Celulares pequenos */
+@media (max-width: 380px) {
+
+  .bottom-nav a {
+    font-size: 9px;
+  }
+
+  .bottom-nav .nav-icon {
+    font-size: 18px;
+  }
+}
+
+
   `]
 })
 export class ResponsavelLayoutComponent {}

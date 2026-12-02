@@ -40,6 +40,43 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
       <main class="main-content">
         <router-outlet></router-outlet>
       </main>
+      <!-- Navegação inferior para celular -->
+
+<!-- Navegação inferior para celular -->
+<nav class="bottom-nav">
+
+  <a routerLink="/login" class="logout-mobile">
+    <span class="nav-icon">🚪</span>
+    <span>Sair</span>
+  </a>
+
+  <a routerLink="/secretaria"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{exact: true}">
+    <span class="nav-icon">🏠</span>
+    <span>Painel</span>
+  </a>
+
+  <a routerLink="/secretaria/solicitacoes"
+     routerLinkActive="active">
+    <span class="nav-icon">📄</span>
+    <span>Solicitações</span>
+  </a>
+
+  <a routerLink="/secretaria/historico"
+     routerLinkActive="active">
+    <span class="nav-icon">🕒</span>
+    <span>Histórico</span>
+  </a>
+
+  <a routerLink="/secretaria/perfil"
+     routerLinkActive="active">
+    <span class="nav-icon">👤</span>
+    <span>Meu perfil</span>
+  </a>
+
+</nav>
+
     </div>
   `,
   styles: [`
@@ -146,102 +183,96 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 
 
     
-    /* =====================================
-       RESPONSIVIDADE - TABLETS E CELULARES
-    ===================================== */
+    
+/* =====================================
+   NAVEGAÇÃO INFERIOR - CELULARES
+===================================== */
 
-    @media (max-width: 768px) {
+.bottom-nav {
+  display: none;
+}
 
-      .app-layout {
-        flex-direction: column;
-        width: 100%;
-        min-height: 100vh;
-      }
+@media (max-width: 768px) {
 
-      /* Menu lateral adaptado para o topo */
-      .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        min-height: auto;
-        box-sizing: border-box;
-        padding: 14px;
-        gap: 12px;
-      }
+.bottom-nav .logout-mobile {
+  color: #dc2626;
+}
 
-      .logo-area {
-        padding-left: 4px;
-        margin-bottom: 4px;
-      }
+.bottom-nav .logout-mobile:hover {
+  color: #b91c1c;
+}
 
-      .logo-area h2 {
-        font-size: 19px;
-      }
+  /* Esconde somente a sidebar no celular */
+  .sidebar {
+    display: none;
+  }
 
-      /* Navegação horizontal */
-      .nav-links {
-        flex-direction: row;
-        gap: 6px;
-        width: 100%;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        flex: none;
-        -webkit-overflow-scrolling: touch;
-      }
+  /* Remove o espaço reservado à sidebar */
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 85px;
+    box-sizing: border-box;
+  }
 
-      .nav-links a {
-        flex: 0 0 auto;
-        padding: 11px 12px;
-        font-size: 12px;
-        white-space: nowrap;
-      }
+  /* Barra fixa inferior */
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.06);
+    justify-content: space-around;
+    align-items: center;
+    padding: 5px 2px;
+    z-index: 1000;
+    box-sizing: border-box;
+  }
 
-      /* Sair da conta */
-      .logout-area {
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-        padding-top: 6px;
-      }
+  .bottom-nav a {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #555;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+  }
 
-      .logout-link {
-        padding: 8px 10px;
-        font-size: 12px;
-      }
+  .bottom-nav .nav-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
 
-      /* Conteúdo principal */
-      .main-content {
-        margin-left: 0;
-        width: 100%;
-        min-width: 0;
-        min-height: calc(100vh - 150px);
-        box-sizing: border-box;
-      }
-    }
+  .bottom-nav a.active {
+    color: #6930C3;
+    font-weight: 700;
+  }
+}
 
-    /* Celulares pequenos */
-    @media (max-width: 380px) {
+/* Celulares pequenos */
+@media (max-width: 380px) {
 
-      .sidebar {
-        padding: 12px 10px;
-      }
+  .bottom-nav a {
+    font-size: 9px;
+  }
 
-      .cat-logo-img {
-        width: 28px;
-        height: 28px;
-      }
+  .bottom-nav .nav-icon {
+    font-size: 18px;
+  }
+}
 
-      .logo-area h2 {
-        font-size: 17px;
-      }
-
-      .nav-links a {
-        padding: 10px;
-        font-size: 11px;
-      }
-
-      .logout-link {
-        font-size: 11px;
-      }
-    }
 
   `]
 })
