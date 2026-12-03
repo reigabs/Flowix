@@ -2,25 +2,30 @@
 
 :host {
   display: block;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   font-family: 'Open Sans', sans-serif;
   background-color: #d4d6ff;
+  box-sizing: border-box;
 }
 
 .pagina-login {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   padding: 30px;
   box-sizing: border-box;
+  background-color: #d4d6ff;
 }
 
 .cartao-login {
   display: flex;
   width: 1050px;
+  max-width: 100%;
   height: 640px;
   background-color: #ffffff;
   border-radius: 20px;
@@ -28,19 +33,19 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
-
 .painel-esquerdo {
   position: relative;
   width: 40%;
-  background-color: #180547;
+  background: linear-gradient(180deg, #180547 0%, #1d0754 100%);
   color: #ffffff;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   overflow: hidden;
 }
 
-.onda-topo, .onda-base {
+.onda-topo,
+.onda-base {
   position: absolute;
   left: 0;
   width: 100%;
@@ -50,15 +55,16 @@
 
 .onda-topo {
   top: 0;
-  height: 190px;
+  height: 205px;
 }
 
 .onda-base {
   bottom: 0;
-  height: 190px;
+  height: 205px;
 }
 
-.onda-topo svg, .onda-base svg {
+.onda-topo svg,
+.onda-base svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -74,21 +80,21 @@
   padding: 40px 30px;
   height: 100%;
   box-sizing: border-box;
-  justify-content: center; /* Centraliza todo o conteúdo verticalmente no painel */
+  justify-content: center;
 }
 
 .marca-flowix {
   font-size: 42px;
-  font-weight: 700;
+  font-weight: 800;
   margin: 0 0 4px 0;
   color: #ffffff;
 }
 
 .subtitulo-flowix {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 20px 0;
-  background: linear-gradient(90deg, #d3d9e0 0%, #ffffff 100%);
+  background: linear-gradient(90deg, #dcd6ff 0%, #ffffff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -100,11 +106,13 @@
   justify-content: center;
   align-items: center;
   width: 100%;
-  margin-top: 10px; /* Aproxima o gato do título */
+  margin-top: 10px;
 }
 
 .imagem-gatinho {
   width: 320px;
+  max-width: 100%;
+  height: auto;
   object-fit: contain;
   background: transparent;
 }
@@ -164,6 +172,11 @@
   box-sizing: border-box;
   outline: none;
   background-color: #ffffff;
+  transition: border-color 0.2s;
+}
+
+.entrada-texto:focus {
+  border-color: #180547;
 }
 
 .entrada-texto::placeholder {
@@ -231,15 +244,12 @@
 
 /* TABLETS */
 @media screen and (max-width: 900px) {
-
   :host {
-    width: 100%;
     min-height: 100vh;
     height: auto;
   }
 
   .pagina-login {
-    width: 100%;
     min-height: 100vh;
     height: auto;
     padding: 24px;
@@ -247,7 +257,7 @@
 
   .cartao-login {
     width: 100%;
-    max-width: 700px;
+    max-width: 720px;
     height: auto;
     min-height: 550px;
   }
@@ -256,8 +266,14 @@
     width: 38%;
   }
 
+  .onda-topo,
+  .onda-base {
+    height: 150px;
+  }
+
   .conteudo-esquerdo {
     padding: 30px 15px;
+    height: auto;
   }
 
   .marca-flowix {
@@ -272,85 +288,91 @@
   .painel-direito {
     padding: 35px 30px;
   }
-
 }
 
-/* CELULARES */
+/* CELULARES: METADE SUPERIOR LOGO + METADE INFERIOR CAIXA BRANCA SEM LILÁS */
 @media screen and (max-width: 600px) {
+  :host {
+    background-color: #180547;
+  }
 
-.cartao-login {
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  min-height: 0;
-  flex-direction: column;
-  border-radius: 18px;
-}
+  .pagina-login {
+    padding: 0;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 100vh;
+    min-height: 100svh;
+    background-color: #180547;
+  }
 
-/* Painel roxo com o gatinho em cima */
-.painel-esquerdo {
-  order: 1;
-  width: 100%;
-  min-height: 190px;
-  height: auto;
-  flex-shrink: 0;
-}
-
-/* Formulário branco embaixo */
-.painel-direito {
-  order: 2;
-  width: 100%;
-  flex: none;
-  padding: 32px 22px;
-}
-
-  /* Painel de identidade visual */
-  .painel-esquerdo {
+  .cartao-login {
     width: 100%;
-    min-height: 190px;
+    max-width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    flex-direction: column;
+    background-color: #180547;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .painel-esquerdo {
+    order: 1;
+    width: 100%;
+    min-height: 43vh;
+    min-height: 43svh;
     height: auto;
     flex-shrink: 0;
+    background: linear-gradient(180deg, #180547 0%, #240961 100%);
   }
 
   .onda-topo {
-    height: 90px;
+    height: 100px;
   }
 
   .onda-base {
-    height: 80px;
+    display: none;
   }
 
   .conteudo-esquerdo {
-    padding: 22px 15px;
-    height: auto;
+    padding: 24px 16px 32px;
+    height: 100%;
     justify-content: center;
   }
 
   .marca-flowix {
-    font-size: 32px;
+    font-size: 34px;
     margin-bottom: 2px;
   }
 
   .subtitulo-flowix {
-    font-size: 12px;
-    margin-bottom: 5px;
+    font-size: 13.5px;
+    margin-bottom: 10px;
   }
 
   .container-ilustracao {
-    margin-top: 5px;
+    margin-top: 4px;
   }
 
   .imagem-gatinho {
-    width: 135px;
-    max-height: 105px;
+    width: 170px;
+    max-height: 145px;
     object-fit: contain;
   }
 
-  /* Formulário */
   .painel-direito {
+    order: 2;
     width: 100%;
-    flex: none;
-    padding: 32px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: 28px 28px 0 0;
+    padding: 32px 24px 36px;
+    box-sizing: border-box;
+    z-index: 2;
   }
 
   .cabecalho {
@@ -358,7 +380,7 @@
   }
 
   .titulo-acesse {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .subtitulo-boas-vindas {
@@ -366,7 +388,7 @@
   }
 
   .formulario-login {
-    gap: 15px;
+    gap: 18px;
   }
 
   .rotulo-campo {
@@ -374,7 +396,7 @@
   }
 
   .entrada-texto {
-    padding: 13px;
+    padding: 13px 15px;
     font-size: 14px;
   }
 
@@ -385,39 +407,39 @@
   .link-esqueceu-senha {
     font-size: 12px;
   }
-
 }
 
 /* CELULARES PEQUENOS */
 @media screen and (max-width: 380px) {
-
-  .pagina-login {
-    padding: 10px;
-  }
-
-  .cartao-login {
-    border-radius: 14px;
-  }
-
   .painel-esquerdo {
-    min-height: 170px;
+    min-height: 42vh;
+    min-height: 42svh;
+  }
+
+  .onda-topo {
+    height: 75px;
   }
 
   .marca-flowix {
-    font-size: 28px;
+    font-size: 29px;
+  }
+
+  .subtitulo-flowix {
+    font-size: 13px;
+    margin-bottom: 8px;
   }
 
   .imagem-gatinho {
-    width: 115px;
-    max-height: 85px;
+    width: 150px;
+    max-height: 130px;
   }
 
   .painel-direito {
-    padding: 26px 16px;
+    border-radius: 24px 24px 0 0;
+    padding: 24px 16px 28px;
   }
 
   .titulo-acesse {
     font-size: 21px;
   }
-
 }

@@ -2,16 +2,25 @@
   <div class="cartao-login">
     <div class="painel-esquerdo">
       <div class="onda-topo">
-        <svg viewBox="0 0 500 200" preserveAspectRatio="none">
-          <path d="M0,0 L500,0 L500,120 Q350,190 180,100 Q80,50 0,130 Z" fill="url(#gradienteOndaTopo)" opacity="1"></path>
+        <svg viewBox="0 0 500 220" preserveAspectRatio="none">
+          <path
+            d="M0,0 L500,0 L500,95 C375,185 245,35 120,125 C60,168 25,150 0,130 Z"
+            fill="url(#gradienteOndaTopo)"
+          />
+          <path
+            d="M0,0 L500,0 L500,55 C340,125 210,15 0,95 Z"
+            fill="#a78bfa"
+            opacity="0.16"
+          />
           <defs>
             <linearGradient id="gradienteOndaTopo" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#3b0764" />
-              <stop offset="100%" stop-color="#2e1065" />
+              <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.25" />
             </linearGradient>
           </defs>
         </svg>
       </div>
+
       <div class="conteudo-esquerdo">
         <h1 class="marca-flowix">Flowix</h1>
         <p class="subtitulo-flowix">justificativas de faltas digitais</p>
@@ -19,52 +28,80 @@
           <img src="protótipo-FloWix.png" alt="Gatinho Flowix" class="imagem-gatinho" />
         </div>
       </div>
+
       <div class="onda-base">
-        <svg viewBox="0 0 500 200" preserveAspectRatio="none">
-          <path d="M0,100 Q150,20 320,110 Q420,160 500,70 L500,200 L0,200 Z" fill="url(#gradienteOndaBase)" opacity="1"></path>
+        <svg viewBox="0 0 500 220" preserveAspectRatio="none">
+          <path
+            d="M0,120 C130,35 265,185 410,95 C450,70 480,75 500,90 L500,220 L0,220 Z"
+            fill="url(#gradienteOndaBase)"
+          />
+          <path
+            d="M0,165 C165,95 310,205 500,135 L500,220 L0,220 Z"
+            fill="#c4b5fd"
+            opacity="0.14"
+          />
           <defs>
             <linearGradient id="gradienteOndaBase" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#2e1065" />
-              <stop offset="100%" stop-color="#3b0764" />
+              <stop offset="0%" stop-color="#4c1d95" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.65" />
             </linearGradient>
           </defs>
         </svg>
       </div>
     </div>
+
     <div class="painel-direito">
       <div class="cabecalho">
         <h2 class="titulo-acesse">Acesse sua conta</h2>
         <p class="subtitulo-boas-vindas">Olá! Bem-vindo de volta!</p>
       </div>
-      @if (erroLogin()) {
-        <p class="mensagem-erro-global">Não foi possível realizar o Login</p>}
 
-      <!-- foi implementado isso aqui: (ngSubmit)="entrar()" agora fica no form principal -->
+      @if (erroLogin()) {
+        <p class="mensagem-erro-global">Não foi possível realizar o Login</p>
+      }
+
       <form [formGroup]="formulario" class="formulario-login" (ngSubmit)="entrar()">
         <div class="grupo-campo">
           <label for="email" class="rotulo-campo">E-mail ou CPF</label>
-          <input type="text" id="email" formControlName="email" placeholder="Digite seu e-mail ou cpf" class="entrada-texto"/>
+          <input
+            type="text"
+            id="email"
+            formControlName="email"
+            placeholder="Digite seu e-mail ou cpf"
+            class="entrada-texto"
+          />
           @if (formulario.get('email')?.touched && formulario.get('email')?.invalid) {
             @if (formulario.get('email')?.errors?.['required']) {
-              <small class="texto-erro">ESTE CAMPO É OBRIGATÓRIO</small>}
+              <small class="texto-erro">ESTE CAMPO É OBRIGATÓRIO</small>
+            }
             @if (formulario.get('email')?.errors?.['email']) {
-              <small class="texto-erro">E-MAIL INVÁLIDO</small>}}
+              <small class="texto-erro">E-MAIL INVÁLIDO</small>
+            }
+          }
         </div>
-        <!-- Campo Senha -->
+
         <div class="grupo-campo">
           <label for="senha" class="rotulo-campo">Senha</label>
-          <input type="password" id="senha" formControlName="senha" placeholder="Digite sua senha" class="entrada-texto"/>
+          <input
+            type="password"
+            id="senha"
+            formControlName="senha"
+            placeholder="Digite sua senha"
+            class="entrada-texto"
+          />
           <div class="container-esqueceu-senha">
             <a routerLink="/esqueci-senha" class="link-esqueceu-senha">Esqueceu sua senha?</a>
           </div>
           @if (formulario.get('senha')?.touched && formulario.get('senha')?.invalid) {
             @if (formulario.get('senha')?.errors?.['required']) {
-              <small class="texto-erro">ESTE CAMPO É OBRIGATÓRIO</small>}
+              <small class="texto-erro">ESTE CAMPO É OBRIGATÓRIO</small>
+            }
             @if (formulario.get('senha')?.errors?.['minlength']) {
-              <small class="texto-erro">DEVE CONTER NO MÍNIMO 6 CARACTERES</small>}}
+              <small class="texto-erro">DEVE CONTER NO MÍNIMO 6 CARACTERES</small>
+            }
+          }
         </div>
 
-        <!-- foi implementado isso aqui: o <form> vazio de dentro foi removido e o (click) saiu do botão -->
         <button
           type="submit"
           [disabled]="formulario.invalid"
