@@ -8,7 +8,27 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
   imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
   template: `
     <div class="app-layout">
-      <!-- Menu Lateral Roxo -->
+      <!-- Barra Superior Roxo (tablet e mobile) -->
+      <header class="mobile-top-bar">
+        <div class="mobile-brand">
+          <img src="protótipo-FloWix.png" alt="Logo Flowix" class="cat-logo-img" />
+          <span>Flowix</span>
+        </div>
+
+        <a
+          routerLink="/aluno/notificacoes"
+          routerLinkActive="active"
+          class="mobile-notif-btn"
+          aria-label="Notificações"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+        </a>
+      </header>
+
+      <!-- Menu Lateral Roxo (desktop acima de 1080px) -->
       <aside class="sidebar">
         <div class="logo-area">
           <img src="protótipo-FloWix.png" alt="Logo Flowix" class="cat-logo-img" />
@@ -16,26 +36,58 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
         </div>
 
         <nav class="nav-links">
-          <a routerLink="/aluno/inicio" routerLinkActive="active" >
-            🏠 Painel
+          <a routerLink="/aluno/inicio" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <svg class="side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+              <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            </svg>
+            <span>Painel</span>
           </a>
+
           <a routerLink="/aluno/nova-justificativa" routerLinkActive="active">
-            ➕ Nova justificativa
+            <svg class="side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+            </svg>
+            <span>Nova justificativa</span>
           </a>
+
           <a routerLink="/aluno/historico" routerLinkActive="active">
-            🕒 Meu histórico
+            <svg class="side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M3 10h18" />
+              <circle cx="16" cy="16" r="3" />
+            </svg>
+            <span>Meu histórico</span>
           </a>
+
           <a routerLink="/aluno/notificacoes" routerLinkActive="active">
-            🔔 Notificações
+            <svg class="side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span>Notificações</span>
           </a>
+
           <a routerLink="/aluno/perfil" routerLinkActive="active">
-            👤 Meu perfil
+            <svg class="side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Meu perfil</span>
           </a>
         </nav>
 
         <div class="logout-area">
           <a routerLink="/login" class="logout-link">
-            ⬅ Sair da conta
+            <svg class="side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" x2="9" y1="12" y2="12" />
+            </svg>
+            <span>Sair da conta</span>
           </a>
         </div>
       </aside>
@@ -43,59 +95,76 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
       <main class="main-content">
         <router-outlet></router-outlet>
       </main>
-      <!-- Navegação inferior para celular -->
-<nav class="bottom-nav">
 
-<a routerLink="/login" class="logout-mobile">
-  <span class="nav-icon">🚪</span>
-  <span>Sair</span>
-</a>
+      <!-- Navegação inferior para tablet e celular (até 1080px) -->
+      <nav class="bottom-nav">
+        <a
+          routerLink="/aluno/inicio"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+            <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+          <span>Painel</span>
+        </a>
 
-  <a routerLink="/aluno/inicio"
-     routerLinkActive="active"
-     [routerLinkActiveOptions]="{exact: true}">
-    <span class="nav-icon">🏠</span>
-    <span>Painel</span>
-  </a>
+        <a routerLink="/aluno/nova-justificativa" routerLinkActive="active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+          </svg>
+          <span>Justificar</span>
+        </a>
 
-  <a routerLink="/aluno/nova-justificativa"
-     routerLinkActive="active">
-    <span class="nav-icon">📝</span>
-    <span>Nova justificativa</span>
-  </a>
+        <a routerLink="/aluno/historico" routerLinkActive="active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2v4" />
+            <path d="M16 2v4" />
+            <rect width="18" height="18" x="3" y="4" rx="2" />
+            <path d="M3 10h18" />
+            <circle cx="16" cy="16" r="3" />
+          </svg>
+          <span>Histórico</span>
+        </a>
 
-  <a routerLink="/aluno/historico"
-     routerLinkActive="active">
-    <span class="nav-icon">📋</span>
-    <span>Meu histórico</span>
-  </a>
+        <a routerLink="/aluno/perfil" routerLinkActive="active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Perfil</span>
+        </a>
 
-  <a routerLink="/aluno/notificacoes"
-     routerLinkActive="active">
-    <span class="nav-icon">💬</span>
-    <span>Notificações</span>
-  </a>
-
-  <a routerLink="/aluno/perfil"
-     routerLinkActive="active">
-    <span class="nav-icon">♙</span>
-    <span>Meu perfil</span>
-  </a>
-
-</nav>
+        <a routerLink="/login" class="logout-mobile">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span>Sair</span>
+        </a>
+      </nav>
     </div>
   `,
   styles: [`
     .app-layout {
       display: flex;
       min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
       background-color: #f8f9fa;
       font-family: 'Inter', sans-serif;
     }
 
+    .mobile-top-bar {
+      display: none;
+    }
+
     .sidebar {
       width: 260px;
-      background-color: #2D1054; 
+      background-color: #2D1054;
       color: white;
       display: flex;
       flex-direction: column;
@@ -105,6 +174,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
       height: 100vh;
       top: 0;
       left: 0;
+      box-sizing: border-box;
     }
 
     .logo-area {
@@ -140,12 +210,18 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
       align-items: center;
       gap: 12px;
       padding: 12px 16px;
-      color: #d1c4e9; 
+      color: #d1c4e9;
       text-decoration: none;
       border-radius: 8px;
       font-weight: 500;
       font-size: 14px;
       transition: all 0.2s;
+    }
+
+    .side-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
 
     .nav-links a:hover {
@@ -154,7 +230,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
     }
 
     .nav-links a.active {
-      background-color: #6930C3; 
+      background-color: #6930C3;
       color: #fff;
       font-weight: 600;
     }
@@ -183,100 +259,149 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
     .main-content {
       margin-left: 260px;
       flex: 1;
+      width: calc(100% - 260px);
+      max-width: 100%;
+      min-width: 0;
       background-color: #f8f9fa;
       min-height: 100vh;
+      box-sizing: border-box;
     }
-      
-/* =====================================
-   NAVEGAÇÃO INFERIOR - CELULARES
-===================================== */
 
-.bottom-nav {
-  display: none;
-}
+    /* =====================================
+       NAVEGAÇÃO TABLET E MOBILE (ATÉ 1080px)
+    ===================================== */
+    .bottom-nav {
+      display: none;
+    }
 
-@media (max-width: 768px) {
+    @media (max-width: 1080px) {
+      .app-layout {
+        flex-direction: column;
+      }
 
-    .bottom-nav .logout-mobile {
-  color: #dc2626;
-}
+      .mobile-top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 58px;
+        padding: 0 20px;
+        background-color: #2D1054;
+        color: #fff;
+        z-index: 900;
+        box-sizing: border-box;
+      }
 
-.bottom-nav .logout-mobile:hover {
-  color: #b91c1c;
-}
+      .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 700;
+      }
 
+      .mobile-notif-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        color: #fff;
+        text-decoration: none;
+        transition: background-color 0.2s;
+      }
 
-  /* Esconde somente a sidebar no celular */
-  .sidebar {
-    display: none;
-  }
+      .mobile-notif-btn svg {
+        width: 21px;
+        height: 21px;
+      }
 
-  /* Remove o espaço reservado à sidebar */
-  .main-content {
-    margin-left: 0;
-    width: 100%;
-    min-width: 0;
-    padding-bottom: 85px;
-    box-sizing: border-box;
-  }
+      .mobile-notif-btn:hover,
+      .mobile-notif-btn.active {
+        background-color: #6930C3;
+      }
 
-  /* Barra fixa inferior */
-  .bottom-nav {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 70px;
-    background: #fff;
-    border-top: 1px solid #eee;
-    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.06);
-    justify-content: space-around;
-    align-items: center;
-    padding: 5px 2px;
-    z-index: 1000;
-    box-sizing: border-box;
-  }
+      .sidebar {
+        display: none;
+      }
 
-  .bottom-nav a {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    color: #555;
-    text-decoration: none;
-    font-size: 10px;
-    font-weight: 500;
-    text-align: center;
-    white-space: nowrap;
-  }
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: calc(100vh - 58px);
+        padding-bottom: 85px;
+        box-sizing: border-box;
+      }
 
-  .bottom-nav .nav-icon {
-    font-size: 20px;
-    line-height: 1;
-  }
+      .bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        background: #fff;
+        border-top: 1px solid #eee;
+        box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.06);
+        justify-content: space-around;
+        align-items: center;
+        padding: 5px 8px;
+        z-index: 1000;
+        box-sizing: border-box;
+      }
 
-  .bottom-nav a.active {
-    color: #6930C3;
-    font-weight: 700;
-  }
-}
+      .bottom-nav a {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: #555;
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 500;
+        text-align: center;
+        white-space: nowrap;
+      }
 
-/* Celulares pequenos */
-@media (max-width: 380px) {
+      .bottom-nav .nav-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
 
-  .bottom-nav a {
-    font-size: 9px;
-  }
+      .bottom-nav a.active {
+        color: #6930C3;
+        font-weight: 700;
+      }
 
-  .bottom-nav .nav-icon {
-    font-size: 18px;
-  }
-}
+      .bottom-nav .logout-mobile {
+        color: #dc2626;
+      }
 
+      .bottom-nav .logout-mobile:hover {
+        color: #b91c1c;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .bottom-nav a {
+        font-size: 9px;
+      }
+
+      .bottom-nav .nav-icon {
+        width: 18px;
+        height: 18px;
+      }
+    }
   `]
 })
 export class AlunoLayoutComponent {}
